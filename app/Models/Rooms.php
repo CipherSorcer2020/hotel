@@ -34,17 +34,15 @@ class Rooms extends Model
     {
         return $this->belongsToMany(
             Reservations::class,
-            'reservation_rooms'
-        )->withPivot([
-            'price_per_night',
-            'nights',
-            'subtotal',
-        ])->withTimestamps();
+            'reservation_rooms',
+            'room_id',
+            'reservation_id'
+        )->withPivot('price_per_night')->withTimestamps();
     }
 
     public function housekeepingTasks(): HasMany
     {
-        return $this->hasMany( HousekeepingTask::class);
+        return $this->hasMany(HousekeepingTask::class);
     }
 
     public function maintenanceRequests(): HasMany

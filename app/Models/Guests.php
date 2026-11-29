@@ -33,8 +33,10 @@ class Guests extends Model
     {
         return $this->belongsToMany(
             Reservations::class,
-            'reservation_guests'
+            'reservation_guests',
+            'guest_id',
+            'reservation_id'
         )->withPivot('is_primary')
-         ->withTimestamps();
+            ->withTimestamps();
     }
 }

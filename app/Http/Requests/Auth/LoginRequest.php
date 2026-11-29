@@ -50,6 +50,14 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        if (! $this->user()->is_active) {
+            Auth::guard('web')->logout();
+
+            throw ValidationException::withMessages([
+                'email' => 'Your account is inactive. Please contact the hotel manager.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

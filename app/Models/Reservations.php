@@ -41,21 +41,21 @@ class Reservations extends Model
     {
         return $this->belongsToMany(
             Guests::class,
-            'reservation_guests'
+            'reservation_guests',
+            'reservation_id',
+            'guest_id'
         )->withPivot('is_primary')
-         ->withTimestamps();
+            ->withTimestamps();
     }
 
     public function rooms(): BelongsToMany
     {
         return $this->belongsToMany(
             Rooms::class,
-            'reservation_rooms'
-        )->withPivot([
-            'price_per_night',
-            'nights',
-            'subtotal',
-        ])->withTimestamps();
+            'reservation_rooms',
+            'reservation_id',
+            'room_id'
+        )->withPivot('price_per_night')->withTimestamps();
     }
 
     public function services(): BelongsToMany
