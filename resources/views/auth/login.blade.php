@@ -51,4 +51,9 @@
             </div>
         </div>
     </form>
+
+    <p class="mt-6 border-t border-slate-100 pt-5 text-sm text-slate-500">
+        Booking a stay?
+        <a href="{{ route('guest.login') }}" class="font-semibold text-blue-600 hover:text-blue-800">Go to the guest portal</a>
+    </p>
 </x-guest-layout>

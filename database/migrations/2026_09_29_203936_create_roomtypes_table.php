@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->text('description')->nullable();
             $table->unsignedInteger('capacity');
-            $table->decimal('base_price',10,2);
+            $table->decimal('base_price', 10, 2);
             $table->timestamps();
         });
     }
@@ -26,6 +26,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('roomtypes');
+        Schema::dropIfExists('room_types');
     }
 };

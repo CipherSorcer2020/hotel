@@ -14,25 +14,22 @@ class ReservationRoom extends Model
         'reservation_id',
         'room_id',
         'price_per_night',
-        'nights',
-        'subtotal',
     ];
 
     protected function casts(): array
     {
         return [
             'price_per_night' => 'decimal:2',
-            'subtotal' => 'decimal:2',
         ];
     }
 
     public function reservation(): BelongsTo
     {
-        return $this->belongsTo(Reservations::class);
+        return $this->belongsTo(Reservations::class, 'reservation_id');
     }
 
     public function room(): BelongsTo
     {
-        return $this->belongsTo(Rooms::class);
+        return $this->belongsTo(Rooms::class, 'room_id');
     }
 }

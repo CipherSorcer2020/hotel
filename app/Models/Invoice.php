@@ -39,7 +39,7 @@ class Invoice extends Model
 
     public function reservation(): BelongsTo
     {
-        return $this->belongsTo(Reservations::class);
+        return $this->belongsTo(Reservations::class, 'reservation_id');
     }
 
     public function items(): HasMany

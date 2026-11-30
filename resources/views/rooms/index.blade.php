@@ -69,6 +69,20 @@
         </div>
     </section>
 
+    <div class="mt-4 flex flex-wrap items-center gap-2">
+        @if ($mode === 'front')
+            <a href="{{ route('reservations.index') }}" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Reservations</a>
+            <a href="{{ route('guests.index') }}" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Guests</a>
+            <a href="{{ route('invoices.index') }}" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Billing</a>
+        @elseif ($mode === 'housekeeping')
+            <a href="{{ route('housekeeping-tasks.index') }}" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Task board</a>
+            <a href="{{ route('housekeeping-tasks.create') }}" class="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500">New task</a>
+        @else
+            <a href="{{ route('maintenance-requests.index') }}" class="rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 hover:bg-blue-50">Request board</a>
+            <a href="{{ route('maintenance-requests.create') }}" class="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500">Report issue</a>
+        @endif
+    </div>
+
     <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         @foreach ($statuses as $statusOption)
             <a href="{{ route($mode === 'front' ? 'rooms.index' : 'rooms.'.$mode, ['check_in' => $checkIn->toDateString(), 'check_out' => $checkOut->toDateString(), 'status' => $statusOption]) }}"
@@ -168,7 +182,7 @@
                                     </td>
                                     <td class="px-4 py-3">
                                         @if ($reservation)
-                                            <span class="font-mono text-xs text-slate-700">{{ $reservation->reservation_number }}</span>
+                                            <a href="{{ route('reservations.show', $reservation) }}" class="font-mono text-xs font-semibold text-blue-700 hover:text-blue-900">{{ $reservation->reservation_number }}</a>
                                             <span class="block text-xs text-slate-500">{{ $reservationLabels[$reservation->status] ?? $reservation->status }}</span>
                                         @else
                                             <span class="text-slate-400">—</span>

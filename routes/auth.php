@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
 use App\Http\Controllers\Auth\EmailVerificationPromptController;
+use App\Http\Controllers\Auth\GuestAuthController;
 use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
@@ -21,6 +22,18 @@ Route::middleware('guest')->group(function () {
         ->name('login');
 
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
+
+    Route::get('portal/login', [GuestAuthController::class, 'showLogin'])
+        ->name('guest.login');
+
+    Route::post('portal/login', [GuestAuthController::class, 'login'])
+        ->name('guest.login.store');
+
+    Route::get('portal/register', [RegisteredUserController::class, 'create'])
+        ->name('guest.register');
+
+    Route::post('portal/register', [RegisteredUserController::class, 'store'])
+        ->name('guest.register.store');
 
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])
         ->name('password.request');

@@ -2,63 +2,63 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Invoice;
+use App\Models\Payment;
+use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PaymentController extends Controller
 {
+    /** @var list<string> */
+    private const METHODS = ['cash', 'card', 'bank_transfer', 'online'];
+
     /**
-     * Display a listing of the resource.
+     * Show the payment form for an invoice.
      */
-    public function index()
+    public function create(Invoice $invoice): View
     {
-        //
+        return view('payments.create', [
+            'invoice' => $invoice->load('reservation.guests'),
+            'methods' => self::METHODS,
+        ]);
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Record a payment and refresh the invoice balance.
      */
-    public function create()
+    public function store(Request $request, Invoice $invoice): RedirectResponse
     {
-        //
-    }
+        if ((float) $invoice->amount_due <= 0) {
+            return back()->withErrors(['amount' => 'This invoice is already settled.']);
+        }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        $validated = $request->validate([
+            'amount' => ['required', 'numeric', 'min:0.01'],
+            'method' => ['required', Rule::in(self::METHODS)],
+            'transaction_reference' => ['nullable', 'string', 'max:80', Rule::unique('payments', 'transaction_reference')],
+            'notes' => ['nullable', 'string', 'max:1000'],
+        ]);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
+        $payment = Payment::create($validated + [
+            'reservation_id' => $invoice->reservation_id,
+            'invoice_id' => $invoice->id,
+            'status' => 'completed',
+            'received_by' => $request->user()?->id,
+            'paid_at' => now(),
+        ]);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
-    {
-        //
-    }
+        $this->refreshInvoice($invoice->fresh());
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
-    }
+        $this->audit(
+            $request,
+            'payment.recorded',
+            'Payment',
+            $payment->id,
+            "Recorded {$validated['method']} payment of {$validated['amount']} for {$invoice->invoice_number}"
+        );
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('invoices.show', $invoice)->with('status', 'Payment recorded.');
     }
 }

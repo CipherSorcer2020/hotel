@@ -42,11 +42,11 @@ class Rooms extends Model
 
     public function housekeepingTasks(): HasMany
     {
-        return $this->hasMany(HousekeepingTask::class);
+        return $this->hasMany(HousekeepingTask::class, 'room_id');
     }
 
     public function maintenanceRequests(): HasMany
     {
-        return $this->hasMany(MaintenanceRequest::class);
+        return $this->hasMany(MaintenanceRequest::class, 'room_id');
     }
 }

@@ -35,7 +35,7 @@ class MaintenanceRequest extends Model
 
     public function room(): BelongsTo
     {
-        return $this->belongsTo(Rooms::class);
+        return $this->belongsTo(Rooms::class, 'room_id');
     }
 
     public function reportedBy(): BelongsTo

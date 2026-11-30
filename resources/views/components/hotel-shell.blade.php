@@ -1,4 +1,4 @@
-@props(['title' => 'Harborview Hotel', 'active' => ''])
+@props(['title' => 'Anna Hotel', 'active' => ''])
 
 @php
     $role = Auth::user()?->role ?? 'receptionist';
@@ -7,6 +7,7 @@
         'manager' => 'Manager',
         'housekeeper' => 'Housekeeping',
         'maintenance' => 'Maintenance',
+        'guest' => 'Guest',
         default => 'Receptionist',
     };
 
@@ -25,7 +26,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ $title }} — Harborview Hotel</title>
+    <title>{{ $title }} — Anna Hotel</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -44,20 +45,26 @@
                     <span class="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-yellow-400"></span>
                 </span>
                 <span>
-                    <span class="block text-sm font-bold leading-tight tracking-tight text-slate-900">Harborview</span>
+                    <span class="block text-sm font-bold leading-tight tracking-tight text-slate-900">Anna Hotel</span>
                     <span class="block text-[11px] font-semibold uppercase tracking-[0.18em] text-blue-500">Hotel OS</span>
                 </span>
             </a>
 
-            <nav class="order-3 flex w-full items-center gap-1 sm:order-none sm:w-auto">
+            <nav class="order-3 flex w-full flex-wrap items-center gap-1 sm:order-none sm:w-auto">
                 @if ($canSeeFront)
                     <a href="{{ route('rooms.index') }}" class="{{ $navLinkClass('front') }}">Front desk</a>
+                    <a href="{{ route('reservations.index') }}" class="{{ $navLinkClass('reservations') }}">Reservations</a>
+                    <a href="{{ route('guests.index') }}" class="{{ $navLinkClass('guests') }}">Guests</a>
+                    <a href="{{ route('invoices.index') }}" class="{{ $navLinkClass('billing') }}">Billing</a>
+                    <a href="{{ route('guest-requests.index') }}" class="{{ $navLinkClass('guest-requests') }}">Guest requests</a>
                 @endif
                 @if ($canSeeHousekeeping)
-                    <a href="{{ route('rooms.housekeeping') }}" class="{{ $navLinkClass('housekeeping') }}">Housekeeping</a>
+                    <a href="{{ route('housekeeping-tasks.index') }}" class="{{ $navLinkClass('tasks') }}">Tasks</a>
+                    <a href="{{ route('rooms.housekeeping') }}" class="{{ $navLinkClass('housekeeping') }}">Housekeeping rooms</a>
                 @endif
                 @if ($canSeeMaintenance)
-                    <a href="{{ route('rooms.maintenance') }}" class="{{ $navLinkClass('maintenance') }}">Maintenance</a>
+                    <a href="{{ route('maintenance-requests.index') }}" class="{{ $navLinkClass('requests') }}">Requests</a>
+                    <a href="{{ route('rooms.maintenance') }}" class="{{ $navLinkClass('maintenance') }}">Maintenance rooms</a>
                 @endif
             </nav>
 
@@ -81,7 +88,7 @@
     </main>
 
     <footer class="mx-auto max-w-7xl px-4 pb-8 text-xs text-slate-400 sm:px-6 lg:px-8">
-        Harborview Hotel · Staff workspace
+        Anna Hotel · Staff workspace
     </footer>
 </body>
 </html>

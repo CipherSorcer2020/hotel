@@ -31,7 +31,7 @@ class HousekeepingTask extends Model
 
     public function room(): BelongsTo
     {
-        return $this->belongsTo(Rooms::class);
+        return $this->belongsTo(Rooms::class, 'room_id');
     }
 
     public function assignedTo(): BelongsTo

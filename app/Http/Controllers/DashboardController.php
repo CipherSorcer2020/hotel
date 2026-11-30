@@ -14,6 +14,10 @@ class DashboardController extends Controller
     {
         $role = $request->user()?->role;
 
+        if ($role === 'guest') {
+            return redirect()->route('guest.portal');
+        }
+
         return redirect()->route(match ($role) {
             'housekeeper' => 'rooms.housekeeping',
             'maintenance' => 'rooms.maintenance',

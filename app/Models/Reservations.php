@@ -62,7 +62,9 @@ class Reservations extends Model
     {
         return $this->belongsToMany(
             Service::class,
-            'reservation_services'
+            'reservation_services',
+            'reservation_id',
+            'service_id'
         )->withPivot([
             'quantity',
             'unit_price',
@@ -73,11 +75,11 @@ class Reservations extends Model
 
     public function payments(): HasMany
     {
-        return $this->hasMany(Payment::class);
+        return $this->hasMany(Payment::class, 'reservation_id');
     }
 
     public function invoice(): HasOne
     {
-        return $this->hasOne(Invoice::class);
+        return $this->hasOne(Invoice::class, 'reservation_id');
     }
 }

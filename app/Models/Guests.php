@@ -5,6 +5,8 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class Guests extends Model
 {
@@ -38,5 +40,15 @@ class Guests extends Model
             'reservation_id'
         )->withPivot('is_primary')
             ->withTimestamps();
+    }
+
+    public function requests(): HasMany
+    {
+        return $this->hasMany(GuestRequest::class, 'guest_id');
+    }
+
+    public function user(): HasOne
+    {
+        return $this->hasOne(User::class, 'guest_id');
     }
 }

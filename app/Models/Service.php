@@ -30,7 +30,9 @@ class Service extends Model
     {
         return $this->belongsToMany(
             Reservations::class,
-            'reservation_services'
+            'reservation_services',
+            'service_id',
+            'reservation_id'
         )->withPivot([
             'quantity',
             'unit_price',

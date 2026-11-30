@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Laravel') }} — Harborview Hotel</title>
+    <title>{{ config('app.name', 'Anna Hotel') }}</title>
 
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=figtree:400,500,600,700&display=swap" rel="stylesheet" />
@@ -26,7 +26,7 @@
                     <span class="absolute -right-1 -top-1 h-3.5 w-3.5 rounded-full border-2 border-blue-700 bg-yellow-400"></span>
                 </span>
                 <span>
-                    <span class="block text-base font-bold leading-tight">Harborview</span>
+                    <span class="block text-base font-bold leading-tight">Anna Hotel</span>
                     <span class="block text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-100">Hotel OS</span>
                 </span>
             </div>
@@ -58,7 +58,7 @@
                 </div>
             </div>
 
-            <p class="relative text-xs text-blue-100">© {{ date('Y') }} Harborview Hotel</p>
+            <p class="relative text-xs text-blue-100">© {{ date('Y') }} Anna Hotel</p>
         </aside>
 
         <main class="flex items-center justify-center px-5 py-10 sm:px-8">
@@ -68,7 +68,7 @@
                         H
                         <span class="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-yellow-400"></span>
                     </span>
-                    <span class="text-sm font-bold">Harborview Hotel</span>
+                    <span class="text-sm font-bold">Anna Hotel</span>
                 </div>
 
                 <div class="rounded-2xl border border-slate-200 bg-white p-7 shadow-xl shadow-blue-100/60 sm:p-9">
